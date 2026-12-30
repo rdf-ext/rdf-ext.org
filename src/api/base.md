@@ -18,7 +18,7 @@ See the specification for more details.
 
 ## Dataset
 
-The [@rdfjs/dataset](https://github.com/rdfjs-base/data-model) package implements the [RDF/JS: Dataset specification](https://rdf.js.org/dataset-spec/).
+The [@rdfjs/dataset](https://github.com/rdfjs-base/dataset) package implements the [RDF/JS: Dataset specification](https://rdf.js.org/dataset-spec/).
 See the specification for more details.
 
 ### DatasetFactory
@@ -76,7 +76,7 @@ NamedNode Namespace(String path);
 ### NamespaceFactory
 
 ```webidl
-interface FormatsFactory {
+interface NamespaceFactory {
   Namespace namespace(String or NamedNode baseIRI);
 };
 ```
@@ -99,7 +99,7 @@ interface TermMap extends Map {
 
 ```webidl
 interface TermMapFactory {
-  TermMap termMap();
+  TermMap termMap(optional sequence<(Term, any)> entries);
 };
 ```
 
@@ -114,7 +114,7 @@ interface TermSet extends Set {
 
 ```webidl
 interface TermSetFactory {
-  TermSet termSet();
+  TermSet termSet(optional sequence<Term> terms);
 };
 ```
 
@@ -132,6 +132,27 @@ interface Traverser {
 
 ```webidl
 interface TraverserFactory {
-  Traverser traverser();
+  Traverser traverser(TraverserFilter filter, optional TraverserOptions options);
+};
+
+interface TraverserFilter {
+  boolean test(TraverserStep step);
+};
+
+dictionary TraverserStep {
+  DatasetCore dataset;
+  unsigned long level;
+  Quad quad;
+};
+
+dictionary TraverserOptions {
+  boolean backward = false;
+  boolean forward = true;
 };
 ```
+
+The `filter` function decides for each quad if it's processed and followed.
+`level` is the distance to the start term, beginning with 0.
+By default, the quads are followed from subject to object.
+With `backward`, they are also followed from object to subject.
+The callback of `forEach` gets the same argument as the filter, the callback of `reduce` gets it together with the current value.

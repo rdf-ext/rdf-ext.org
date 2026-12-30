@@ -2,7 +2,7 @@
 
 ## [RDF-Ext](rdf-ext.html)
 
-RDF-Ext uses many libraries from the [rdfjs-base](#rdfjs-base) organization.
+RDF-Ext uses many libraries from the [rdfjs-base](#base) organization.
 To simplify the usage, the factory handling is done for you.
 The features are available through the RDF-Ext factory.
 

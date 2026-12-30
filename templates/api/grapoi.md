@@ -82,5 +82,8 @@ for (const value of nationalities.values) {
 
 ## JSDoc
 
+<a id="Grapoi"></a>
+
 @[import{Grapoi ⇐ [<code>PathList</code>](#PathList),deep,depth=+1}](../../.build/grapoi.md)
 @[import{PathList,deep,depth=+1}](../../.build/grapoi.md)
+@[import{TermLike : [<code>Grapoi</code>](#Grapoi) \| <code>Term</code> \| <code>string</code> \| <code>URL</code> \| <code>number</code> \| <code>bigint</code> \| <code>boolean</code> \| <code>Date</code>,deep,depth=+1}](../../.build/grapoi.md)
