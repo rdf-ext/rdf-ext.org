@@ -3,14 +3,15 @@
   "private": true,
   "version": "0.1.7",
   "description": "Home of RDF-Ext",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "vuepress dev src",
-    "build": "npm run build-jsdoc && npm run build-preprocess && npm run build-vuepress",
+    "dev": "vitepress dev src",
+    "build": "npm run build-jsdoc && npm run build-preprocess && npm run build-vitepress",
     "build-jsdoc": "npm run build-jsdoc-grapoi",
-    "build-jsdoc-grapoi": "mkdir -p .build && jsdoc2md ./node_modules/grapoi/Grapoi.js ./node_modules/grapoi/PathList.js > .build/grapoi.md && md-processor templates/api/grapoi.md > src/api/grapoi.md",
+    "build-jsdoc-grapoi": "mkdir -p .build && jsdoc2md ./node_modules/grapoi/Grapoi.js ./node_modules/grapoi/PathList.js | sed 's/<a name=/<a id=/' > .build/grapoi.md && md-processor templates/api/grapoi.md > src/api/grapoi.md",
     "build-preprocess": "md-processor templates/index.md > src/index.md",
-    "build-vuepress": "vuepress build --dest=dist src"
+    "build-vitepress": "vitepress build src"
   },
   "repository": {
     "type": "git",
@@ -29,17 +30,11 @@
   },
   "homepage": "https://github.com/rdf-ext/rdf-ext.org",
   "devDependencies": {
-    "@vuepress/client": "^2.0.0-rc.0",
-    "@vuepress/plugin-prismjs": "^2.0.0-rc.0",
-    "@vuepress/plugin-register-components": "^2.0.0-rc.0",
-    "@vuepress/plugin-search": "^2.0.0-rc.0",
-    "@vuepress/theme-default": "^2.0.0-rc.0",
-    "grapoi": "^1.1.0",
-    "jsdoc-to-markdown": "^8.0.0",
-    "md-processor": "^1.2.0",
+    "grapoi": "^1.4.0",
+    "jsdoc-to-markdown": "^9.1.3",
+    "md-processor": "^1.2.2",
     "rdf-ext-examples": "https://git@github.com/rdf-ext/rdf-ext-examples.git#v0.2.0",
-    "rdf-ext-gh": "https://git@github.com/rdf-ext/.github.git#master",
-    "vue": "^3.3.10",
-    "vuepress": "^2.0.0-rc.0"
+    "rdf-ext-gh": "git+https://git@github.com/rdf-ext/.github.git#master",
+    "vitepress": "^1.6.4"
   }
 }
